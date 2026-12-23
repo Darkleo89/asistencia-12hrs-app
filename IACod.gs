@@ -69,13 +69,21 @@ function consolidarYGenerarResumen() {
 }
 
 function llamarGeminiAI_Seguro(texto, clienteNombre) {
-  // Cambiado a gemini-1.5-flash (más estable en 2026 para scripts largos)
   const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
   
   const payload = {
     "contents": [{
       "parts": [{ 
-        "text": "Actúa como un Gerente de Seguridad Privada con 15 años de experiencia en gestión de activos y análisis de riesgo."+"Contexto: Necesito redactar el cierre de un Reporte de Nivel de Servicio para un proveedor externo. Este texto resume el desempeño de los elementos y servicios de seguridad en la empresa." +"Tarea: Redacta un resumen (cobertura de servicio, puntualidad, cumplimiento de consignas y reportes de incidentes).Restricciones de estilo y formato (CRÍTICO): Tono:fluida, natural. Sin juicios de valor: No uses palabras como bueno, malo, excelente o pésimo. Sustitúyelas por conforme a protocolo, dentro de parámetros, desviación. No formato de correo: Prohibido usar Estimados, Saludos, Atentamente o firmas. El texto debe integrarse directamente al final de un reporte extenso. Longitud: Menos de 30,000 caracteres. Limpieza visual: No utilices emojis, ni negritas excesivas, ni caracteres especiales innecesarios. Cuida que los saltos de línea sean naturales para un documento formal. Objetivo: El proveedor debe entender qué se cumplió y qué no, basándose hechos observados." + clienteNombre + ". " +"INCIDENCIAS A RESUMIR: " + texto 
+        "text": [
+          "Actúa como un Gerente de Seguridad Privada con 15 años de experiencia en gestión de activos y análisis de riesgo.",
+          "Contexto: el texto cierra un Reporte de Nivel de Servicio dirigido a un proveedor externo. Se integra directamente al final de un reporte extenso, así que no lleva saludo, despedida ni firma.",
+          "Tarea: resume el desempeño de los elementos y servicios de seguridad en cobertura de servicio, puntualidad, cumplimiento de consignas y reportes de incidentes.",
+          "Objetivo: el proveedor debe entender qué se cumplió y qué no, basándose en hechos observados.",
+          "Tono: natural, fluido y formal, sin juicios de valor. En lugar de bueno, malo, excelente o pésimo, usa conforme a protocolo, dentro de parámetros o desviación.",
+          "Formato: párrafos de texto simple, sin emojis, negritas ni otros símbolos de formato.",
+          "Cliente: " + clienteNombre,
+          "INCIDENCIAS A RESUMIR:\n" + texto
+        ].join("\n\n") 
       }]
     }],
     "generationConfig": {
